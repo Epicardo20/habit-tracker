@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Tracker</title>
+  <link rel="icon" href="public/favicon.svg" />
+  <link rel="stylesheet" href="src/css/variables.css" />
+  <link rel="stylesheet" href="src/css/reset.css" />
+  <link rel="stylesheet" href="src/css/layout.css" />
+  <link rel="stylesheet" href="src/css/components.css" />
+  <link rel="stylesheet" href="src/css/animations.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar__top">
+        <div class="sidebar__avatar" id="avatarWrap">
+          <span id="avatarEmoji">🌱</span>
+        </div>
+        <h1 class="sidebar__title">Mis Hábitos</h1>
+        <p class="sidebar__date mono" id="sidebarDate"></p>
+      </div>
+
+      <!-- Daily progress ring -->
+      <div class="progress-ring-wrap">
+        <svg class="progress-ring" viewBox="0 0 80 80" width="80" height="80">
+          <circle class="progress-ring__track" cx="40" cy="40" r="34" />
+          <circle class="progress-ring__fill" id="ringFill" cx="40" cy="40" r="34" />
+        </svg>
+        <div class="progress-ring__label" id="ringLabel">0/0</div>
+      </div>
+
+      <p class="sidebar__progress-text" id="progressText">Empieza tu día ✨</p>
+
+      <!-- Streak summary -->
+      <div class="streak-summary" id="streakSummary"></div>
+
+      <!-- Nav -->
+      <nav class="sidebar__nav">
+        <button class="nav-btn active" data-view="today" id="navToday">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Hoy
+        </button>
+        <button class="nav-btn" data-view="stats" id="navStats">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-4 4"/></svg>
+          Estadísticas
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-area">
+
+      <!-- View: Today -->
+      <div class="view" id="viewToday">
+        <div class="view__header">
+          <h2 class="view__title">Seguimiento del día</h2>
+          <button class="btn-add" id="btnAdd">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nuevo hábito
+          </button>
+        </div>
+
+        <!-- Habit list -->
+        <div class="habits-list" id="habitsList"></div>
+
+        <!-- Empty state -->
+        <div class="empty-state hidden" id="emptyState">
+          <p class="empty-state__emoji">🌱</p>
+          <h3>Sin hábitos todavía</h3>
+          <p>Agrega tu primer hábito y empieza a construir tu rutina.</p>
+        </div>
+      </div>
+
+      <!-- View: Stats -->
+      <div class="view hidden" id="viewStats">
+        <div class="view__header">
+          <h2 class="view__title">Estadísticas semanales</h2>
+        </div>
+        <div class="week-grid" id="weekGrid"></div>
+        <div class="stats-cards" id="statsCards"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Add/Edit modal -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__title" id="modalTitle">Nuevo hábito</h3>
+        <button class="modal__close" id="modalClose">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Nombre</label>
+        <input class="form-input" id="inputName" type="text" placeholder="Ej. Beber 2L de agua" maxlength="40" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Emoji</label>
+        <div class="emoji-picker" id="emojiPicker">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Color</label>
+        <div class="color-picker" id="colorPicker">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Frecuencia</label>
+        <div class="freq-options" id="freqOptions">
+          <button class="freq-btn selected" data-freq="daily">Diario</button>
+          <button class="freq-btn" data-freq="weekdays">Lun–Vie</button>
+          <button class="freq-btn" data-freq="weekends">Fin de semana</button>
+        </div>
+      </div>
+
+      <div class="modal__actions">
+        <button class="btn-cancel" id="btnCancel">Cancelar</button>
+        <button class="btn-save" id="btnSave">Guardar hábito</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="src/js/storage.js"></script>
+  <script type="module" src="src/js/date.js"></script>
+  <script type="module" src="src/js/streaks.js"></script>
+  <script type="module" src="src/js/render.js"></script>
+  <script type="module" src="src/js/stats.js"></script>
+  <script type="module" src="src/js/modal.js"></script>
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>

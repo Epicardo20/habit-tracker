@@ -1,0 +1,68 @@
+.app { display: flex; min-height: 100vh; }
+
+/* ── Sidebar ─────────────────────────────────────────── */
+.sidebar {
+  width: var(--sidebar-w); flex-shrink: 0;
+  background: var(--bg-sidebar); color: var(--text-inv);
+  display: flex; flex-direction: column;
+  padding: 2rem 1.25rem;
+  position: fixed; top: 0; left: 0; bottom: 0;
+  overflow-y: auto;
+}
+.sidebar__top { text-align: center; margin-bottom: 1.5rem; }
+.sidebar__avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: rgba(255,255,255,.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.75rem; margin: 0 auto .75rem;
+}
+.sidebar__title { font-size: 1.2rem; font-weight: 700; }
+.sidebar__date   { font-size: .7rem; color: var(--text-inv2); margin-top: 3px; }
+
+/* Ring */
+.progress-ring-wrap {
+  position: relative; display: flex; justify-content: center;
+  align-items: center; margin-bottom: .75rem;
+}
+.progress-ring { transform: rotate(-90deg); }
+.progress-ring__track { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 6; }
+.progress-ring__fill  {
+  fill: none; stroke: #4ADE80; stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 213.6;
+  stroke-dashoffset: 213.6;
+  transition: stroke-dashoffset .8s cubic-bezier(0.4,0,0.2,1);
+}
+.progress-ring__label {
+  position: absolute; font-family: var(--font-mono);
+  font-size: .8rem; font-weight: 700; color: var(--text-inv);
+}
+.sidebar__progress-text { text-align: center; font-size: .8rem; color: var(--text-inv2); margin-bottom: 1.5rem; }
+
+/* Streak summary */
+.streak-summary { margin-bottom: 1.5rem; }
+
+/* Sidebar nav */
+.sidebar__nav { display: flex; flex-direction: column; gap: 4px; }
+
+/* ── Main area ────────────────────────────────────────── */
+.main-area {
+  flex: 1; margin-left: var(--sidebar-w);
+  padding: 2.5rem; max-width: 100%;
+}
+
+/* Views */
+.view { display: flex; flex-direction: column; gap: 1.5rem; }
+.view.hidden { display: none; }
+.view__header { display: flex; align-items: center; justify-content: space-between; }
+.view__title  { font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; }
+
+/* Stats grid */
+.week-grid    { display: grid; grid-template-columns: repeat(7,1fr); gap: .75rem; }
+.stats-cards  { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main-area { margin-left: 0; padding: 1.5rem; }
+  .week-grid { grid-template-columns: repeat(4,1fr); }
+}
